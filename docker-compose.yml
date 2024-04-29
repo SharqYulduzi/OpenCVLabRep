@@ -1,0 +1,12 @@
+version: '3'
+
+services:
+  scrapper-service:
+    command: uvicorn main:app --host 0.0.0.0 --reload
+    build: scrapper
+    image: scrapper-container:latest
+    ports:
+      - "8009:8000"
+    volumes:
+      - ./scrapper:/app
+      - ./scrapper/scrapped_img:/app/scrapped_img
