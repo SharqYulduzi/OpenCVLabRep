@@ -6,7 +6,16 @@ services:
     build: scrapper
     image: scrapper-container:latest
     ports:
-      - "8009:8000"
+      - "8001:8000"
     volumes:
       - ./scrapper:/app
       - ./scrapper/scrapped_img:/app/scrapped_img
+  remover-service:
+    command: uvicorn main:app --host 0.0.0.0 --reload
+    build: remover
+    image: remover-container:latest
+    ports:
+      - "8002:8000"
+    volumes:
+      - ./remover:/app
+      - ./remover/img_bg:/app/img_bg
